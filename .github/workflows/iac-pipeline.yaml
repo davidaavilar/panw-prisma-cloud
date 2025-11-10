@@ -1,0 +1,27 @@
+name: Prisma Cloud Scan
+
+on:
+  push:
+    branches:
+      - master
+  workflow_dispatch:
+
+jobs:
+  scan:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout repo
+        uses: actions/checkout@v4
+
+      - name: Run Prisma Cloud
+        id: prisma-cloud
+        uses: bridgecrewio/checkov-action@master
+        env:
+          PRISMA_API_URL: https://api2.prismacloud.io
+        with:
+          api-key: ${{ secrets.BC_API_KEY }}
+          directory: .  # scan the entire repo
+          soft-fail: true  # don’t fail the pipeline on findings (optional)
+          quiet: true      # less verbose output
+          compact: true    # condensed results
