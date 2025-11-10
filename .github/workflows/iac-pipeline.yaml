@@ -21,7 +21,8 @@ jobs:
           PRISMA_API_URL: https://api2.prismacloud.io
         with:
           api-key: ${{ secrets.BC_API_KEY }}
-          directory: .  # scan the entire repo
-          soft-fail: true  # don’t fail the pipeline on findings (optional)
-          quiet: true      # less verbose output
-          compact: true    # condensed results
+          directory: .                # Scan the entire repo
+          quiet: true                 # Cleaner output
+          compact: true               # Shorter results
+          soft-fail: true             # ✅ DO NOT fail the workflow on findings
+
